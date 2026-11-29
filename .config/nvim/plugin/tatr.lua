@@ -1,46 +1,50 @@
--- Local plugin (lives inside the tatr repo, not its own git repo), so it can't
--- go through vim.pack.add. Put it on the runtimepath by hand instead.
 -- Depends on snacks.nvim, which plugin/snacks.lua loads first (alphabetical).
-local dir = "/Users/nicorusso/Development/tsoding/tatr/editors/nvim/tatr.nvim"
+local dir = vim.fn.stdpath("config") .. "/tatr.nvim"
 vim.opt.runtimepath:append(dir)
 
--- Startup has already scanned plugin/ dirs by now, so source this one's ourselves
+-- Startup has already scanned plugin/ dirs by now, so source this one's ourselves.
 for _, file in ipairs(vim.fn.glob(dir .. "/plugin/**/*.{vim,lua}", false, true)) do
 	vim.cmd.source(file)
 end
 
 local tatr = require("tatr")
+
+-- Prefer the binary built in the repo (rerun ./nob there to rebuild).
+-- If it isn't there, fall back to whatever `tatr` is on $PATH.
+local built = vim.fn.expand("~/Development/tsoding/tatr/build/tatr")
+
 tatr.setup({
-	-- Point straight at the built binary so this doesn't depend on
-	-- $PATH being set up the same way inside Neovim's process as it is
-	-- in your terminal (a common source of "failed to spawn tatr").
-	-- Rerun `./nob` in the tatr repo to rebuild it in place.
-	cmd = "/Users/nicorusso/Development/tsoding/tatr/build/tatr",
+	cmd = vim.fn.executable(built) == 1 and built or "tatr",
 })
 
-local map = vim.keymap.set
-
-map("n", "<leader>ts", function()
-	tatr.pick()
-end, { desc = "Search tasks" })
-map("n", "<leader>tl", function()
-	tatr.pick({ live = true })
-end, { desc = "Query tasks (TQL)" })
-map("n", "<leader>tc", function()
-	tatr.pick({ closed = true })
-end, { desc = "Search closed tasks" })
-map("n", "<leader>tn", function()
-	tatr.new()
-end, { desc = "New task" })
-map("n", "<leader>ta", function()
-	tatr.summary()
-end, { desc = "Task summary" })
-map("n", "<leader>tr", function()
-	tatr.ref()
-end, { desc = "Task references" })
-map("n", "<leader>tf", function()
-	tatr.find()
-end, { desc = "Find task" })
-map("n", "<leader>tx", function()
-	tatr.yank()
-end, { desc = "Copy task HUID" })
+local keys = {
+	{
+		"<leader>ts",
+		function()
+			tatr.pick()
+		end,
+		"Search tasks",
+	},
+	{
+		"<leader>tl",
+		function()
+			tatr.pick({ live = true })
+		end,
+		"Query tasks (TQL)",
+	},
+	{
+		"<leader>tc",
+		function()
+			tatr.pick({ closed = true })
+		end,
+		"Search closed tasks",
+	},
+	{ "<leader>tn", tatr.new, "New task" },
+	{ "<leader>ta", tatr.summary, "Task summary" },
+	{ "<leader>tr", tatr.ref, "Task references" },
+	{ "<leader>tf", tatr.find, "Find task" },
+	{ "<leader>tx", tatr.yank, "Copy task HUID" },
+}
+for _, k in ipairs(keys) do
+	vim.keymap.set("n", k[1], k[2], { desc = k[3] })
+end

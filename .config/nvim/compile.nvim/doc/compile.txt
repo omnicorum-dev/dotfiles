@@ -1,0 +1,97 @@
+*compile.txt*  Emacs-style compilation buffer for Neovim
+
+==============================================================================
+INTRODUCTION                                                    *compile.nvim*
+
+Run a shell command, collect its output in a `*compilation*` buffer, and jump
+to any `file:line:col:` or `file:line:` location in it. If the file is already
+shown in a window, the jump goes to that window.
+
+==============================================================================
+COMMANDS                                                    *compile-commands*
+
+:Compile [{cmd}]                                                    *:Compile*
+        Run {cmd} in the current working directory. Without {cmd}, prompt
+        for one, pre-filled with the last command.
+
+:Recompile                                                        *:Recompile*
+        Run the last command again, in the directory it first ran in.
+
+:CompileInterrupt                                          *:CompileInterrupt*
+        Stop the running command.
+
+:CompileClose                                                  *:CompileClose*
+        Close the compilation window. Works from any window.
+
+:CompileToggle                                                *:CompileToggle*
+        Show the compilation window if hidden, close it if visible.
+
+:[count]CompileNext                                             *:CompileNext*
+:[count]CompilePrev                                             *:CompilePrev*
+        Jump to the next/previous location. Works from any window.
+
+:CompileFirst                                                  *:CompileFirst*
+        Jump to the first location.
+
+:CompileOpen                                                    *:CompileOpen*
+        Show the compilation buffer.
+
+:CompileQuickfix                                            *:CompileQuickfix*
+        Put all locations into the quickfix list and open it.
+
+==============================================================================
+MAPPINGS                                                    *compile-mappings*
+
+In the compilation buffer:
+
+    <CR>        jump to the location on the cursor line
+    ]e  [e      move to the next/previous location line (no jump)
+    r           recompile
+    <C-c>       interrupt
+    Q           send locations to quickfix
+    q           close the window
+
+==============================================================================
+JUMPING                                                      *compile-jumping*
+
+The target window is chosen in this order:
+  1. a window on the current tab already showing the file
+  2. a window on another tab showing it (if `search_all_tabs` is set)
+  3. the current window, or the previous window if you're in the
+     compilation window
+  4. a new split
+
+Relative paths are resolved against the command's directory, following GNU
+make's "Entering directory" messages.
+
+==============================================================================
+CONFIGURATION                                                 *compile-config*
+
+>lua
+    require("compile").setup({
+      default_command = "make -k ",
+      direction = "horizontal",  -- "horizontal" | "vertical" | "auto"
+      size = nil,                -- nil = 15 rows / 40% of the width
+      auto_columns = 160,
+      split = nil,               -- raw Ex command, overrides the above
+      focus = true,
+      follow = true,
+      search_all_tabs = true,
+      notify = true,
+      env = nil,
+      merge_stderr = true,
+      extra_matchers = {},
+      matchers = nil,
+      keymaps = {
+        jump = "<CR>", next = "]e", prev = "[e",
+        recompile = "r", interrupt = "<C-c>", quickfix = "Q", close = "q",
+      },
+    })
+<
+A matcher is `{ pattern = <lua pattern>, file = n, line = n, col = n }`, where
+the numbers are capture indexes. `col` is optional.
+
+Highlight groups: CompileError, CompileWarning, CompileInfo, CompileLineNr,
+CompileHeader, CompileCommand, CompileSuccess, CompileFailure, CompileCurrent.
+
+ vim:tw=78:ts=8:ft=help:norl:

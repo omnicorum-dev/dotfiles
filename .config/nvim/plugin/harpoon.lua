@@ -8,7 +8,7 @@ harpoon:setup()
 
 local map = vim.keymap.set
 
-map("n", "<leader>a", function()
+map("n", "<leader>ha", function()
 	harpoon:list():add()
 end, { desc = "Harpoon add file" })
 map("n", "<leader>hh", function()
