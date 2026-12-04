@@ -21,6 +21,7 @@ opt.inccommand = "split"
 -- Behaviour
 opt.mouse = "a"
 opt.undofile = true
+opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 opt.confirm = true
 opt.updatetime = 200
 opt.timeoutlen = 300

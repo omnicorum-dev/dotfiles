@@ -15,6 +15,7 @@ map("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
 map("n", "<leader>bp", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
 map("n", "<leader>bn", "<cmd>bnext<CR>", { desc = "Next buffer" })
 map("n", "<leader>bc", "<cmd>enew<CR>", { desc = "Create buffer" })
+map("n", "<leader>bs", "<cmd>enew<CR>", { desc = "Scratch buffer" })
 
 map({ "n", "i", "x" }, "<C-s>", "<cmd>write<CR><Esc>", { desc = "Save" })
 map("n", "<leader>qq", "<cmd>qall<CR>", { desc = "Quit all" })
