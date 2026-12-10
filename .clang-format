@@ -1,4 +1,47 @@
 BasedOnStyle: LLVM
+
+BreakBeforeBraces: Attach
+
+PointerAlignment: Right
+ReferenceAlignment: Right
+
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
+
+AlignAfterOpenBracket: DontAlign
+Cpp11BracedListStyle: true
+AlignArrayOfStructures: Right
+BinPackArguments: false
+BinPackParameters: OnePerLine
+
+AlignConsecutiveAssignments:
+  Enabled: true
+
+AlignConsecutiveDeclarations:
+  Enabled: true
+
+AlignConsecutiveBitFields:
+  Enabled: true
+
+AlignConsecutiveMacros:
+  Enabled: true
+
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+
+AlignTrailingComments:
+  Kind: Always
+
+AlignEscapedNewlines: Right
+
+SpaceBeforeParens: ControlStatements
+
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseExpressionOnASingleLine: true
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLambdasOnASingleLine: All
+AllowShortLoopsOnASingleLine: true
+AllowShortNamespacesOnASingleLine: true
